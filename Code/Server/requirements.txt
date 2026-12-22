@@ -1,1 +1,1 @@
-# Standard library only (socket, threading, sqlite3, logging, json, struct)
+python-dotenv
