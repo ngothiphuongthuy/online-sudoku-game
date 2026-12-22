@@ -106,7 +106,7 @@ class GameFrame(tk.Frame):
             font=("Helvetica", 11, "bold"),
             bg="#FEE2E2",
             fg="#991B1B",
-            relief="flat",
+            relief="raised",
             padx=8,
             cursor="hand2",
             command=lambda: self.send_move(0),

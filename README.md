@@ -17,6 +17,9 @@ development machines, with Tkinter installed.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+# For Windows:
+.\.venv\Scripts\activate
+python -m pip install -r Code\Server\requirements.txt -r Code\Client\requirements.txt
 
 python -m pip install -r Code/Server/requirements.txt -r Code/Client/requirements.txt
 

@@ -24,19 +24,7 @@ class LobbyFrame(tk.Frame):
         top = tk.Frame(self, bg=THEME["bg_main"])
         top.pack(fill="x", padx=20, pady=12)
 
-        tk.Button(
-            top,
-            text="<- Home",
-            font=("Helvetica", 11, "bold"),
-            bg=THEME["btn_secondary"],
-            fg=THEME["text_title"],
-            activebackground=THEME["btn_secondary_hover"],
-            relief="flat",
-            padx=12,
-            pady=6,
-            cursor="hand2",
-            command=lambda: self.app.show_frame("home"),
-        ).pack(side="left")
+        self._create_home_button(top).pack(side="left")
 
         box = tk.Frame(self, bg=THEME["bg_main"])
         box.pack(fill="both", expand=True, padx=28, pady=6)
@@ -163,6 +151,61 @@ class LobbyFrame(tk.Frame):
             command=self.send_ready,
         )
         self.ready_btn.pack()
+
+    def _create_home_button(self, parent):
+        """Create a circular canvas button with a centered house icon."""
+        size = 42
+        canvas = tk.Canvas(
+            parent,
+            width=size,
+            height=size,
+            bg=THEME["bg_main"],
+            highlightthickness=0,
+            bd=0,
+            cursor="hand2",
+        )
+        circle = canvas.create_oval(
+            2,
+            2,
+            size - 2,
+            size - 2,
+            fill=THEME["btn_secondary"],
+            outline=THEME["border"],
+            width=1.5,
+        )
+        canvas.create_polygon(
+            21, 10,
+            10, 20,
+            32, 20,
+            fill=THEME["text_title"],
+            outline=THEME["text_title"],
+        )
+        canvas.create_rectangle(
+            14, 20, 28, 30,
+            fill=THEME["text_title"],
+            outline=THEME["text_title"],
+        )
+        door = canvas.create_rectangle(
+            19, 24, 23, 30,
+            fill=THEME["btn_secondary"],
+            outline=THEME["btn_secondary"],
+        )
+
+        def set_bg(color):
+            canvas.itemconfig(circle, fill=color)
+            canvas.itemconfig(door, fill=color, outline=color)
+
+        def on_release(event):
+            in_bounds = 0 <= event.x <= size and 0 <= event.y <= size
+            set_bg(THEME["btn_secondary_hover"] if in_bounds else THEME["btn_secondary"])
+            if in_bounds:
+                self.app.show_frame("home")
+
+        canvas.bind("<Enter>", lambda _e: set_bg(THEME["btn_secondary_hover"]))
+        canvas.bind("<Leave>", lambda _e: set_bg(THEME["btn_secondary"]))
+        canvas.bind("<Button-1>", lambda _e: set_bg(THEME["bg_selected"]))
+        canvas.bind("<ButtonRelease-1>", on_release)
+        return canvas
 
     def connect_and_login(self):
         host = self.host_entry.get().strip() or "127.0.0.1"
